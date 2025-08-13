@@ -1,0 +1,90 @@
+Alright — if your goal is:
+
+**“I have a hull, and I want to transform it so that it matches a desired deadweight (DWT)”**
+
+Here’s how to think about it in NAPA terms:
+
+---
+
+### **Step 1 — Understand what DWT means here**
+
+* **Deadweight (DWT)** = Weight of cargo + fuel + stores + crew + passengers that the ship can carry **at the design draught**.
+* In NAPA hydrostatics, we don’t directly set **DWT** — we work with **Displacement (D)** and **Lightship weight (LS)**:
+
+```
+DWT = D - LS
+```
+
+So, if you know your target DWT and LS, you can calculate the **target displacement**.
+
+---
+
+### **Step 2 — Find target displacement**
+
+Example:
+
+* Desired **DWT** = 5,000 t
+* **Lightship weight** = 3,500 t
+
+```
+Target D = 5,000 + 3,500 = 8,500 t
+```
+
+---
+
+### **Step 3 — Tell NAPA to transform hull to match target displacement**
+
+You use the **DIM D=…** command in transformations.
+
+---
+
+**Example NAPA commands:**
+
+```napa
+PARENT SHIP/A;              # Select parent hull
+RESULT SHIP_DWT;            # New version name
+TRANSFORM HULL;             # Define what to transform
+DIM D=8500;                 # Set target displacement in tonnes
+ACCURACY D=1 LCB=0.1;       # Set tolerance (1 t displacement, 0.1 m LCB)
+OK;                         # Execute
+```
+
+---
+
+### **Step 4 — If you also need to keep LCB or ends fixed**
+
+Sometimes increasing displacement changes the **trim** or **entry shape** — to prevent that:
+
+```napa
+CONST FW M;                 # Keep fore & aft fixed, change at midship
+```
+
+Then run:
+
+```napa
+OK;
+```
+
+---
+
+### **Step 5 — Verify**
+
+After transformation, run:
+
+```napa
+HYDRO;                      # Calculate hydrostatics
+LQ D;                       # List displacement
+```
+
+Check if new displacement matches the target within the set accuracy.
+
+---
+
+💡 **Pro tip:**
+If you don’t know the lightship exactly, but have an *approximate* DWT target, you can run `DIM D=…` in small increments and check hydrostatics after each run.
+
+---
+
+If you want, I can make you a **"Target Deadweight Transformation" mini-cheat** with *two workflows* — one when you know LS and one when you don’t. That would give you a repeatable method in NAPA.
+
+Do you want me to prepare that?
